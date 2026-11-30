@@ -1,0 +1,16 @@
+﻿family,name,icon
+role,Różne role,researcher_position_general
+role,Kierowanie badaniami,researcher_position_research_leader
+role,Praca badawcza,researcher_position_researcher
+role,Doktorat,researcher_position_phd_candidate
+role,Studia,researcher_position_student
+strategy,Różne strategie,research_strategy_general
+strategy,Ankiety i wywiady,research_strategy_survey_research
+strategy,Badania eksperymentalne,research_strategy_experiment_clinical
+strategy,Dane zastane lub możliwe do pozyskania,research_strategy_existing_collectable_data
+phase,Różne etapy,research_phase_general
+phase,Projektowanie badania,research_phase_research_design
+phase,Zbieranie danych,research_phase_data_collection
+phase,Przetwarzanie i analiza danych,research_phase_data_processing_analysis
+phase,Archiwizacja i udostępnianie danych,research_phase_data_archiving_access
+phase,Publikacja,research_phase_publication

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon %}
+{% block title %}Arkusz rozgrywki · Dylematy akademickie{% endblock %}
+{% block content %}
+<div id="sheet-view">
+<noscript><p>Włącz JavaScript, aby wypełnić arkusz i obliczyć statystyki.</p></noscript>
+<header class="page-heading sheet-page-heading">
+  <div><h1>Arkusz rozgrywki</h1><p>Otwórzcie jeden arkusz dla stołu. Każdy wiersz to jedna omówiona karta.</p></div>
+  <button class="btn btn-outline-secondary d-inline-flex align-items-center gap-2" type="button" id="clear-sheet">{{ icon('broom') }} Wyczyść arkusz</button>
+</header>
+<div id="storage-note" class="notice" role="status" hidden></div>
+<section aria-labelledby="rounds-title" class="sheet-rounds">
+  <h2 id="rounds-title">Przebieg rund</h2>
+  <ol id="sheet-help">
+    <li>Wpisz numer omawianej karty.</li>
+    <li><strong>Przed dyskusją</strong> zaznacz wybór prowadzącego. W kolumnie „Pozostali” wybierz litery, a przy każdej z nich ustaw liczbę głosów.</li>
+    <li><strong>Po dyskusji</strong> zaznacz ostateczny wybór prowadzącego. Wpisz, ilu pozostałych graczy zagłosowało na TAK, a ilu na NIE.</li>
+    <li>Wpisz liczbę osób, które zmieniły zdanie. Uwzględnij także prowadzącego.</li>
+    <li>Przycisk <strong>+</strong> pod tabelą dodaje rundę, a <strong>−</strong> usuwa ostatnią.</li>
+  </ol>
+  <div class="round-table-wrap">
+    <table class="round-table" aria-describedby="sheet-help">
+      <caption class="visually-hidden">Wybory i głosy przy jednym stole</caption>
+      <thead><tr>
+        <th scope="col">Nr rundy</th><th scope="col">Nr karty</th><th scope="col">Prowadzący przed dyskusją</th><th scope="col">Pozostali przed dyskusją</th>
+        <th scope="col">Prowadzący po dyskusji</th><th scope="col">TAK</th><th scope="col">NIE</th><th scope="col">Zmieniło zdanie</th>
+      </tr></thead>
+      <tbody id="rounds"></tbody>
+      <tfoot><tr><td colspan="7" class="sheet-tools-spacer"></td><td><div class="sheet-controls">
+        <button type="button" id="add-round" class="btn btn-primary" title="Dodaj rundę" aria-label="Dodaj rundę">+</button>
+        <button type="button" id="remove-round" class="btn btn-outline-secondary" title="Usuń ostatnią rundę" aria-label="Usuń ostatnią rundę">−</button>
+      </div></td></tr></tfoot>
+    </table>
+  </div>
+</section>
+<section class="sheet-summary" aria-labelledby="stats-title">
+  <h2 id="stats-title">Podsumowanie</h2><p>Statystyki obejmują rundy ze wszystkimi wypełnionymi polami.</p>
+  <dl class="sheet-totals" aria-live="polite" aria-atomic="true">
+    <div><dt>Ukończone rundy</dt><dd id="total-rounds">0</dd></div>
+    <div><dt>Głosy TAK</dt><dd id="total-yes">0</dd></div>
+    <div><dt>Głosy NIE</dt><dd id="total-no">0</dd></div>
+    <div><dt>Zmiany zdania</dt><dd id="total-changes">0</dd></div>
+  </dl>
+  <p id="stats-detail"></p>
+</section>
+{% set qr_kind='sheet' %}{% set qr_url=sheet_url %}{% set qr_heading='Link do pustego arkusza' %}{% set qr_note='Każde otwarcie tego linku tworzy osobny arkusz dla stołu. Aby wrócić do rozpoczętej gry na tym urządzeniu, zachowaj adres z paska przeglądarki.' %}{% include "qr.html" %}
+</div>
+{% include "card-reader.html" %}
+{% endblock %}

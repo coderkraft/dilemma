@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#131d2d">
+  <meta name="description" content="Polskie karty do dyskusji o etyce pracy naukowej. Przeglądaj dylematy, zapisz przebieg zajęć i pobierz talię do druku.">
+  <title>{% block title %}Dylematy akademickie{% endblock %}</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/common.js"></script>
+  {% if page in ('karty', 'arkusz') %}
+  <link rel="stylesheet" href="assets/catalogue.css">
+  <script defer src="assets/cards.js"></script>
+  <script defer src="assets/card-reader.js"></script>
+  {% if page == 'karty' %}
+  <link rel="stylesheet" href="assets/catalogue-list.css">
+  <script defer src="assets/catalogue-list.js"></script>
+  {% else %}
+  <link rel="stylesheet" href="assets/sheet.css">
+  <link rel="stylesheet" href="assets/player-colors.css">
+  {% endif %}
+  <script defer src="assets/{{ 'catalogue' if page == 'karty' else 'sheet' }}.js"></script>
+  {% if page == 'arkusz' %}
+  <script defer src="assets/sheet-preview.js"></script>
+  {% endif %}
+  {% endif %}
+</head>
+<body>
+<a class="visually-hidden-focusable skip-link" href="#main">Przejdź do treści</a>
+<header class="masthead">
+  <nav class="container site-nav" aria-label="Nawigacja główna">
+    <a class="brand" href="index.html"><img src="assets/mark.svg" width="32" height="34" alt="">Dylematy akademickie</a>
+    <div class="nav-links">
+      {% for path, label in [('index','O grze'),('karty','Katalog kart'),('arkusz','Arkusz rozgrywki'),('druk','Do pobrania')] %}
+      <a href="{{ path }}.html"{% if page == path %} aria-current="page"{% endif %}>{{ label }}</a>
+      {% endfor %}
+    </div>
+  </nav>
+</header>
+<main id="main" class="container">{% block content %}{% endblock %}</main>
+{% if page == 'arkusz' %}
+<dialog id="qr-dialog" aria-labelledby="qr-title"><div class="dialog-inner">
+  <h2 id="qr-title">Zeskanuj kod</h2><img id="large-qr" class="projector-qr" alt="Kod QR do strony">
+  <a id="large-qr-link" class="d-block" href="./"></a>
+  <form method="dialog"><button class="btn btn-outline-secondary mt-3" autofocus>Zamknij</button></form>
+</div></dialog>
+{% endif %}
+{% if page in ('karty', 'arkusz') %}
+<dialog id="confirm-dialog" aria-labelledby="confirm-title"><div class="dialog-inner">
+  <h2 id="confirm-title"></h2><p id="confirm-description"></p>
+  <form method="dialog" class="d-flex flex-wrap gap-2"><button class="btn btn-outline-secondary" value="cancel">Anuluj</button><button id="confirm-action" class="btn btn-danger" value="clear" autofocus>Wyczyść</button></form>
+</div></dialog>
+{% endif %}
+</body>
+</html>

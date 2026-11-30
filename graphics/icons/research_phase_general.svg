@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Różne etapy</title>
+  <path d="M2 2H22L30 10V30H2Z" fill="#d8cfe6" stroke="#615674" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M9.1 20.6l4.8-4.3m4.2-1.6 4-2.9 M5.9 21.8a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z M13.9 15.6a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z M21.2 10.3a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0Z" fill="none" stroke="#1c2b40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

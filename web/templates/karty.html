@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% from "icons.html" import icon, icon_button %}
+{% block title %}Katalog kart · Dylematy akademickie{% endblock %}
+{% set filter_titles = {'role':'Role w badaniach', 'strategy':'Strategie badawcze', 'phase':'Etapy badań', 'theme':'Tematy przewodnie', 'audiences':'Grupy odbiorców', 'labels':'Etykiety tematyczne'} %}
+{% block content %}
+<noscript><p>Włącz JavaScript, aby przeglądać zestawy kart. <a href="downloads/{{ pdf_name }}">Pobierz talię w PDF</a>.</p></noscript>
+<div id="storage-note" class="notice" role="status" hidden></div>
+<section id="catalogue" aria-labelledby="catalogue-heading" data-public-url="{{ base_url }}karty.html">
+  <header class="page-heading cat-heading">
+    <div><h1 id="catalogue-heading" tabindex="-1">Katalog kart</h1><p>Przeglądaj karty samodzielnie albo przygotuj zestaw do trybu wykładowego i wyświetlaj grupie kolejne dylematy.</p></div>
+    <button type="button" id="reset-deck" class="btn btn-outline-secondary cat-button">{{ icon('reset') }}<span>Resetuj katalog i wybory</span></button>
+  </header>
+  <p id="route-status" class="notice" role="status" hidden>Pod tym adresem nie ma karty.</p>
+  <div class="cat-layout">
+    <aside class="cat-filters"><details id="filter-box" open>
+      <summary>{{ icon('filter') }} Filtry</summary>
+      <div class="cat-fields">
+        <label class="cat-include"><input type="checkbox" id="include-matches" checked> Uwzględniaj karty z filtrów</label>
+        <p class="cat-filters-help">Karta musi pasować do co najmniej jednej zaznaczonej wartości w każdej wybranej grupie.</p>
+        {% for field, title in filter_titles.items() %}
+        <details class="cat-filter-group" data-family="{{ field }}">
+          <summary><span id="filter-title-{{ field }}">{{ title }}</span><small data-filter-summary>Wszystkie</small></summary>
+          <div class="cat-check-options" role="group" aria-labelledby="filter-title-{{ field }}">
+            <label class="cat-option cat-all"><input type="checkbox" data-family-all="{{ field }}" checked> <span>Wszystkie</span></label>
+            {% for item in filters[field] %}
+            <label class="cat-option">
+              <input type="checkbox" data-filter="{{ field }}" value="{{ item }}">
+              {% if field in categories %}<img src="assets/icons/{{ categories[field][item] }}.svg" width="23" height="23" alt="">{% endif %}
+              <span>{{ item }}</span>
+            </label>
+            {% endfor %}
+          </div>
+        </details>
+        {% endfor %}
+        <div id="carried-filters" class="cat-chips"></div>
+        <button type="button" class="btn btn-outline-secondary cat-button mt-3" id="clear-filters">{{ icon('broom') }}<span>Wyczyść filtry</span></button>
+      </div>
+    </details></aside>
+    <div class="cat-results">
+      <section class="cat-picker" aria-labelledby="picker-title">
+        <div class="cat-picker-heading"><h2 id="picker-title">Dodaj karty do zestawu</h2>
+          <button type="button" id="empty-set" class="btn btn-outline-secondary btn-sm cat-button">{{ icon('new-set') }}<span>Zacznij od pustego zestawu</span></button></div>
+        <form id="card-picker" role="search" aria-label="Wyszukaj karty w całej talii">
+          <label for="card-numbers">Szukaj w całej talii po numerach lub tytule</label>
+          <div class="cat-picker-line"><input class="form-control" type="search" id="card-numbers" placeholder="np. 21, 33, 151 lub recenzja" autocomplete="off" spellcheck="false"><button type="submit" id="add-cards" class="btn btn-outline-secondary">Dodaj</button></div>
+        </form>
+        <p class="cat-field-note" id="picker-note" role="status"></p>
+        <ul class="cat-suggestions" id="card-suggestions" aria-label="Pasujące karty z całej talii" hidden></ul>
+        <p class="cat-share-status" id="picker-status" role="status"></p>
+      </section>
+      <div class="cat-toolbar">
+        <p id="result-count" role="status" tabindex="-1"></p>
+        <div class="cat-tools" role="group" aria-label="Działania na zestawie">
+          {{ icon_button('shuffle', 'shuffle', 'Wymieszaj karty') }}
+          <button type="button" id="sort" class="btn btn-outline-secondary cat-icon-button" data-direction="desc" title="Sortuj malejąco według numeru karty" aria-label="Sortuj malejąco według numeru karty">{{ icon('sort-asc') }}{{ icon('sort-desc') }}</button>
+          <span class="cat-copy-control">
+            <button type="button" class="btn btn-outline-secondary cat-button" id="copy-set" title="Kopiuj link do konfiguracji zestawu">{{ icon('link') }}<span>Kopiuj link</span></button>
+            <span class="cat-copy-feedback" id="list-share-status" role="status" aria-atomic="true"></span>
+          </span>
+          <button type="button" class="btn btn-primary cat-button" id="open-set">{{ icon('open') }}<span>Otwórz zestaw</span></button>
+        </div>
+      </div>
+      <div class="cat-list-settings">
+        <label for="page-size">Karty na stronę
+          <select id="page-size" class="form-select form-select-sm">
+            <option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="all">Pokaż wszystkie</option>
+          </select>
+        </label>
+        <label class="cat-names-toggle"><input id="show-names" type="checkbox"> Pokaż nazwy kategorii przy ikonach</label>
+      </div>
+      <p class="visually-hidden" id="order-status" role="status"></p>
+      <ol id="results" class="cat-list"></ol>
+      <div id="page-drop-targets" class="catalogue-page-drops" aria-hidden="true" hidden>
+        <span data-page-step="-1"></span><span data-page-step="1"></span>
+      </div>
+      <p id="empty-results" class="cat-empty" hidden>Zestaw jest pusty. Dodaj kartę przez wyszukiwarkę lub zmień filtry.</p>
+      <nav id="list-pager" class="cat-pager" aria-label="Strony katalogu">
+        {{ icon_button('first-page', 'first', 'Pierwsza strona') }}
+        {{ icon_button('prev-page', 'previous', 'Poprzednia strona') }}
+        <span id="page-counter"></span>
+        {{ icon_button('next-page', 'next', 'Następna strona') }}
+        {{ icon_button('last-page', 'last', 'Ostatnia strona') }}
+      </nav>
+    </div>
+  </div>
+</section>
+{% include "card-reader.html" %}
+<dialog id="share-dialog" aria-labelledby="share-title">
+  <div class="dialog-inner">
+    <h2 id="share-title">Link do zestawu</h2>
+    <label class="form-label" for="share-url">Skopiuj ten adres, aby otworzyć wybraną konfigurację.</label>
+    <input type="url" id="share-url" class="form-control mb-3" readonly>
+    <form method="dialog"><button type="submit" class="btn btn-outline-secondary">Zamknij</button></form>
+  </div>
+</dialog>
+{% endblock %}

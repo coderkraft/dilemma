@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Dane zastane lub możliwe do pozyskania</title>
+  <path d="M7 1.5H25L31 16 25 30.5H7L1 16Z" fill="#e8d1a7" stroke="#705c42" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M8.6 10.7c0-4.4 14.8-4.4 14.8 0s-14.8 4.4-14.8 0z M8.6 10.7v10.8c0 4.4 14.8 4.4 14.8 0V10.7 M8.6 16c0 4.4 14.8 4.4 14.8 0" fill="none" stroke="#1c2b40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

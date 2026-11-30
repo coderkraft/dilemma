@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Ankiety i wywiady</title>
+  <path d="M7 1.5H25L31 16 25 30.5H7L1 16Z" fill="#e8d1a7" stroke="#705c42" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M7.6 8.9h12.1v8.7h-6.1l-3.4 3.1v-3.1H7.6z M20 13.5h4.7v8.2h-2v3l-3.7-3h-3.8v-3.2 M10.8 13.2h5.5" fill="none" stroke="#1c2b40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

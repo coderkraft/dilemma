@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Przetwarzanie i analiza danych</title>
+  <path d="M2 2H22L30 10V30H2Z" fill="#d8cfe6" stroke="#615674" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M7.6 8.8v15.6h17.2" fill="none" stroke="#1c2b40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M10.6 17.6h2.8v4.4h-2.8z M15.2 13.7H18V22h-2.8z M19.8 9.9h2.8V22h-2.8z" fill="#1c2b40"/>
+</svg>

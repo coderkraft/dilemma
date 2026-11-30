@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{% macro fan(title, sides) %}
+<figure>
+  <figcaption>{{ title }}</figcaption>
+  <div class="card-fan fan-{{ sides|length }}">
+    {% for image, label in sides %}
+    <a href="assets/preview-{{ image }}.webp" title="{{ label }}"><img src="assets/preview-{{ image }}.webp" loading="lazy" alt="{{ label }}"></a>
+    {% endfor %}
+  </div>
+</figure>
+{% endmacro %}
+{% block title %}Karty do pobrania · Dylematy akademickie{% endblock %}
+{% block content %}
+<header class="page-heading download-heading">
+  <h1>Karty do pobrania</h1>
+  <p class="lead"><span class="d-none d-md-inline">Talia do druku dwustronnego przygotowana dla {{ players }} graczy.</span><span class="d-md-none">Talia do druku dla {{ players }} graczy.</span></p>
+</header>
+<div class="download-layout">
+  <section class="print-box"><h2>Talia do druku</h2>
+    <p>{{ deck_count }} {{ deck_count|noun('dylemat','dylematy','dylematów') }}, {{ index_count }} {{ index_count|noun('karta indeksu','karty indeksu','kart indeksu') }} i {{ rule_count }} {{ rule_count|noun('karta zasad','karty zasad','kart zasad') }}. Każdy z {{ players }} graczy dostaje własne karty A, B, C, D do wyboru działania oraz TAK i NIE do oceny decyzji.</p>
+    <p>W grze grupowej zalecamy 2–7 osób przy jednym stole. Jeden wydruk wystarczy na przykład na pięć stołów po cztery osoby.</p>
+    <a class="btn btn-primary btn-lg" href="downloads/{{ pdf_name }}" download>{{ icon('download') }} Pobierz PDF <span class="btn-note">· {{ pdf_mb }} MB</span></a>
+  </section>
+  <section><h2>Parametry druku</h2><dl class="print-specs">
+    <div><dt>Format po cięciu</dt><dd>89 × 127 mm</dd></div><div><dt>Strona ze spadem</dt><dd>95 × 133 mm</dd></div>
+    <div><dt>Spad</dt><dd>3 mm z każdej strony</dd></div><div><dt>Bezpieczny margines</dt><dd>Min. 4 mm od linii cięcia</dd></div>
+    <div><dt>Plik do druku</dt><dd>PDF/X-1a · CMYK FOGRA39</dd></div><div><dt>Układ</dt><dd>{{ total }} {{ total|noun('karta','karty','kart') }}, {{ page_count }} {{ page_count|noun('strona','strony','stron') }}. Kolejno awers i rewers.</dd></div>
+  </dl></section>
+</div>
+<section class="print-gallery" aria-labelledby="preview-heading">
+  <h2 id="preview-heading">Podgląd talii</h2>
+  <div class="print-gallery-grid">
+    {{ fan('Dylemat nr ' ~ featured.id ~ ' · ' ~ featured.title, [
+      ('dilemma', 'Awers dylematu „' ~ featured.title ~ '”'),
+      ('dilemma-back', 'Rewers dylematu „' ~ featured.title ~ '” z odpowiedziami A–D')]) }}
+    {{ fan('Karty wyboru działania', [
+      ('a', 'Karta A'), ('b', 'Karta B'), ('c', 'Karta C'), ('d', 'Karta D'),
+      ('actions-back', 'Wspólny rewers kart A–D')]) }}
+    {{ fan('Karty oceny decyzji', [
+      ('vote', 'Karta TAK'), ('nie', 'Karta NIE'), ('votes-back', 'Wspólny rewers kart TAK i NIE')]) }}
+    {{ fan('Indeks i zasady gry', [('index', 'Awers karty indeksu'), ('rules', 'Awers karty zasad')]) }}
+  </div>
+</section>
+<dialog id="print-preview" aria-labelledby="print-preview-title">
+  <div class="preview-toolbar">
+    <h2 id="print-preview-title"></h2>
+    <form method="dialog"><button class="btn btn-outline-secondary" autofocus>Zamknij</button></form>
+  </div>
+  <img alt="">
+</dialog>
+<script defer src="assets/print-preview.js"></script>
+{% endblock %}

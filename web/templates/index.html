@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% from 'icons.html' import icon %}
+{% block content %}
+<section class="hero row gx-0 align-items-center">
+  <div class="hero-copy col-md-6">
+    <h1>Gra karciana</h1>
+    <p class="lead">Gra dyskusyjna o decyzjach w badaniach i na uczelni. Wybierasz jedno z czterech działań i zastanawiasz się, co przemawia za każdym z nich.</p>
+    <div class="button-row"><a class="btn btn-primary btn-lg" href="karty.html">{{ icon('open') }} Otwórz katalog kart</a><a class="btn btn-outline-secondary btn-lg" href="arkusz.html">{{ icon('sheet') }} Arkusz rozgrywki</a></div>
+    <p class="hero-facts"><strong>{{ deck_count }} {{ deck_count|noun('dylemat','dylematy','dylematów') }}</strong> · W grze grupowej zalecamy 2–7 osób przy stole. Możesz też wybrać tryb wykładowy lub solo.</p>
+  </div>
+  <div class="hero-figure col-md-6">
+    <div class="deck-stage">
+      <img src="assets/preview-dilemma.webp" alt="Awers dylematu „{{ featured.title }}”">
+      <img src="assets/preview-dilemma-back.webp" alt="Rewers dylematu „{{ featured.title }}” z odpowiedziami A–D">
+      <img src="assets/preview-a.webp" alt="Karta wyboru A">
+      <img src="assets/preview-vote.webp" alt="Karta oceny TAK">
+    </div>
+  </div>
+</section>
+<section id="zasady" class="play-modes" aria-labelledby="modes-heading">
+  <h2 id="modes-heading">Jak zagrać?</h2>
+  <div class="mode-cards">
+    <article>
+      <h3>Gra grupowa</h3>
+      <p>Rozdajcie karty z wydrukowanej talii. Każdy wybiera A–D i uzasadnia swój wybór. Po dyskusji pozostali głosują, czy akceptują decyzję osoby prowadzącej. Zapisujcie wyniki w jednym arkuszu na stół.</p>
+      <div class="mode-links"><a href="arkusz.html">Arkusz rozgrywki grupowej</a><a href="druk.html">Talia do pobrania</a></div>
+    </article>
+    <article>
+      <h3>Tryb wykładowy</h3>
+      <p>Przed zajęciami wybierz karty w katalogu, ułóż je w kolejności i skopiuj link do zestawu. Na wykładzie otwórz zestaw na projektorze. Pokazuj po jednej karcie, zbieraj odpowiedzi i pytaj uczestników o uzasadnienie.</p>
+      <div class="mode-links"><a href="karty.html#spis">Przygotuj zestaw w katalogu</a></div>
+    </article>
+    <article>
+      <h3>Tryb solo</h3>
+      <p>Otwórz kartę w katalogu, przeczytaj dylemat i wybierz odpowiedź. Zastanów się, dlaczego ją wybierasz. Następnie rozwiń komentarz i porównaj swoje argumenty z omówieniem.</p>
+      <div class="mode-links"><a href="karty.html#spis">Wybierz kartę w katalogu</a></div>
+    </article>
+  </div>
+</section>
+<div class="home-columns">
+  <section aria-labelledby="about-title"><h2 id="about-title">Inspiracja</h2>
+    <p>Poniższa gra bazuje na otwartej grze dydaktycznej <a href="{{ original }}">„Dilemma Game”</a> stworzonej przez Erasmus University Rotterdam. Uczestnicy rozmawiają o rzetelności w badaniach naukowych, uzasadniając swoje decyzje i wspólnie rozważając ich konsekwencje.</p>
+    <p>Ten wariant przenosi rozmowę w realia polskich uczelni, szczególnie informatyki i matematyki. Karty poruszają m.in. recenzowanie prac konferencyjnych, sprawdzanie dowodów matematycznych, korzystanie z AI i prowadzenie zajęć. Każdy dylemat ma w katalogu komentarz do dyskusji.</p>
+  </section>
+  <section aria-labelledby="rules-heading">
+    <h2 id="rules-heading">Zasady gry grupowej</h2>
+    <p>Na jeden dylemat przeznaczcie około 10 minut. W kolejnych rundach zmieniajcie osobę prowadzącą.</p>
+    <div class="rules-list">
+      {% for heading in ['Przygotujcie grę','Wybierzcie działanie i porozmawiajcie','Oceńcie decyzję i omówcie grę'] %}
+      {% set pair = rules[loop.index0 * 2 : loop.index0 * 2 + 2] %}
+      <details class="rule-item"><summary>{{ heading }}</summary>
+        <div>{% for side in pair %}{% for n in ['1','2'] %}<h3>{{ side['heading_' + n] }}</h3><p>{{ side['body_' + n] }}</p>{% endfor %}{% endfor %}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endblock %}

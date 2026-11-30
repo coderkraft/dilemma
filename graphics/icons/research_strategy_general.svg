@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Różne strategie</title>
+  <path d="M7 1.5H25L31 16 25 30.5H7L1 16Z" fill="#e8d1a7" stroke="#705c42" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M8 23h1.5c5.2 0 5.8-13.8 12-13.8h1.8 M19.9 6.9l3.4 2.3-2.5 3.5 M14.3 16.3c2.1 2.2 3.6 6.7 7.2 6.7h2 M20.6 20.1l3 2.9-3 2.9" fill="none" stroke="#1c2b40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

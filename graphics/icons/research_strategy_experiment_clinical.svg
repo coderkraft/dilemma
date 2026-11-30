@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Badania eksperymentalne</title>
+  <path d="M7 1.5H25L31 16 25 30.5H7L1 16Z" fill="#e8d1a7" stroke="#705c42" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M8 10h4.1m3.8 0H24 M8 16h10.2m3.8 0h2 M8 22h2.4m3.8 0H24" fill="none" stroke="#1c2b40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M11.8 10a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z M17.8 16a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z M10 22a2.2 2.2 0 1 0 4.4 0a2.2 2.2 0 1 0 -4.4 0Z" fill="#1c2b40"/>
+</svg>

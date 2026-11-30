@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <title>Doktorat</title>
+  <path d="M7 1.5H25Q30.5 1.5 30.5 7V25Q30.5 30.5 25 30.5H7Q1.5 30.5 1.5 25V7Q1.5 1.5 7 1.5Z" fill="#bfd8e7" stroke="#405c73" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M13.8 23.5H9V7.5h14v7.8 M12.4 11h7.2 M12.4 14.8h3.7 M18.3 21.3l-1.1 4.4 3.2-1.5 2.8 1.5-.6-4.5 M17.1 18.8a3.4 3.4 0 1 0 6.8 0a3.4 3.4 0 1 0 -6.8 0Z" fill="none" stroke="#1c2b40" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,41 @@
+{% from 'icons.html' import icon, icon_button %}
+{% set from_sheet = page == 'arkusz' %}
+<section id="reader" hidden aria-labelledby="card-title">
+  <div class="cat-reader-bar"><a class="cat-back" href="{{ '#sheet-view' if from_sheet else '#spis' }}">{{ icon('back') }} {{ 'Wróć do arkusza' if from_sheet else 'Wróć do katalogu' }}</a></div>
+  <div class="cat-reader-grid">
+    <div>
+      <article class="cat-face">
+        <header class="cat-face-header">
+          <div class="cat-face-label">Dylemat <strong id="card-number"></strong></div>
+          <div class="cat-icon-group">
+            <div id="card-icons" class="cat-face-icons"></div>
+            <span id="category-tip" class="category-tip" role="tooltip" hidden></span>
+          </div>
+        </header>
+        <h1 id="card-title" tabindex="-1"></h1>
+        <p id="card-scenario"></p>
+      </article>
+      {% if not from_sheet %}
+      <details id="classification" class="cat-details">
+        <summary>Kategorie i etykiety</summary>
+        <dl id="card-classification"></dl>
+      </details>
+      {% endif %}
+    </div>
+    <div class="cat-reader-options">
+      {% if from_sheet %}
+      <h2 class="sheet-preview-heading">Możliwe działania</h2><div id="answers"></div>
+      {% else %}
+      <fieldset><legend>Co wybierasz?</legend><div id="answers"></div></fieldset>
+      <details id="comment-box" class="cat-details"><summary>Komentarz do dyskusji</summary><p id="card-comment"></p></details>
+      <nav class="cat-pager" aria-label="Przeglądanie zestawu">
+        {{ icon_button('first-card', 'first', 'Pierwsza karta') }}
+        {{ icon_button('previous-card', 'previous', 'Poprzednia karta') }}
+        <span id="reader-progress"></span>
+        {{ icon_button('next-card', 'next', 'Następna karta') }}
+        {{ icon_button('last-card', 'last', 'Ostatnia karta') }}
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+</section>

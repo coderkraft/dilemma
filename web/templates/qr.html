@@ -1,0 +1,6 @@
+<section class="qr-block" aria-labelledby="qr-heading">
+  <button class="qr-image-button" type="button" data-qr="{{ qr_kind }}" data-url="{{ qr_url }}" aria-label="Powiększ kod QR"><img src="assets/qr-{{ qr_kind }}.svg" alt="" width="106" height="106"></button>
+  <div><h2 id="qr-heading">{{ qr_heading }}</h2><p>{{ qr_note }} <a href="{{ sheet_route }}">Otwórz pusty arkusz</a>.</p>
+    <button class="text-button" type="button" data-qr="{{ qr_kind }}" data-url="{{ qr_url }}">Powiększ kod QR</button><span class="link-divider" aria-hidden="true">/</span><a href="assets/qr-{{ qr_kind }}.svg" download="Dylematy-QR-{{ qr_kind }}.svg">Pobierz na slajd</a>
+  </div>
+</section>
